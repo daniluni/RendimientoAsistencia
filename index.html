@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rendimiento &amp; Asistencia</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="app-header">
+    <a href="../index.html" style="color:inherit;text-decoration:none;opacity:.7;font-size:.85rem;white-space:nowrap;margin-right:var(--space-md)">← Volver</a>
+    <div class="app-header__brand">
+      <span class="app-header__brand-icon">📊</span>
+      <span>Rendimiento &amp; Asistencia</span>
+    </div>
+    <div>
+      <button class="btn btn--ghost" id="btn-header-empleados">👥 Empleados</button>
+    </div>
+  </header>
+
+  <nav class="app-tabs">
+    <button class="app-tab" data-tab="dashboard">📈 Dashboard</button>
+    <button class="app-tab" data-tab="asistencia">✅ Asistencia</button>
+    <button class="app-tab" data-tab="empleados">👥 Empleados</button>
+  </nav>
+
+  <main>
+    <!-- DASHBOARD VIEW -->
+    <section class="app-view" id="dashboard-view">
+      <div class="month-selector">
+        <button class="btn btn--secondary btn--sm" id="month-prev">◀</button>
+        <span class="month-selector__label" id="month-label"></span>
+        <button class="btn btn--secondary btn--sm" id="month-next">▶</button>
+        <select class="form-select" id="filtro-departamento" style="max-width:240px;margin-left:auto">
+          <option value="">Todos los departamentos</option>
+        </select>
+      </div>
+
+      <div class="dashboard-summary" id="dashboard-summary"></div>
+
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Departamento</th>
+              <th>Registros</th>
+              <th>Índice</th>
+              <th>Rango</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ASISTENCIA VIEW -->
+    <section class="app-view" id="asistencia-view">
+      <div class="asistencia-toolbar">
+        <div style="display:flex;align-items:center;gap:var(--space-sm)">
+          <label class="form-label" for="asistencia-fecha" style="margin-bottom:0;white-space:nowrap">Fecha:</label>
+          <input type="date" class="form-input" id="asistencia-fecha" style="width:auto">
+        </div>
+        <div style="display:flex;gap:var(--space-sm)">
+          <button class="btn btn--success btn--sm" id="btn-marcar-todos">✅ Marcar todos Presente</button>
+          <button class="btn btn--secondary btn--sm" id="btn-limpiar-dia">🧹 Limpiar día</button>
+        </div>
+      </div>
+
+      <div class="asistencia-grid" id="asistencia-grid"></div>
+      <div class="asistencia-resumen" id="asistencia-resumen"></div>
+    </section>
+
+    <!-- EMPLEADOS VIEW -->
+    <section class="app-view" id="empleados-view">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-lg)">
+        <h2 style="font-size:var(--font-size-lg);font-weight:700">Empleados</h2>
+        <button class="btn btn--primary" id="btn-nuevo-empleado">➕ Nuevo Empleado</button>
+      </div>
+      <div class="ranking-table-wrap" id="empleados-container">
+        <div class="config-list" id="empleados-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL EMPLEADOS -->
+  <div class="modal-overlay" id="empleado-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h2 class="modal__title" id="empleado-modal-title">Nuevo Empleado</h2>
+        <button class="btn btn--secondary btn--sm" id="btn-cancelar-empleado">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="empleado-form">
+          <input type="hidden" id="empleado-id">
+          <div class="form-group">
+            <label class="form-label" for="emp-documento">Documento (RUT)</label>
+            <input class="form-input" id="emp-documento" placeholder="Ej: 12.345.678-9">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="emp-nombre">Nombre *</label>
+            <input class="form-input" id="emp-nombre" required placeholder="Nombre completo">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="emp-departamento">Departamento</label>
+            <input class="form-input" id="emp-departamento" placeholder="Ej: Ventas, TI, RRHH">
+          </div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" id="btn-cancelar-empleado2">Cancelar</button>
+        <button class="btn btn--primary" type="submit" form="empleado-form">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/empleados.js"></script>
+  <script src="js/asistencia.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
